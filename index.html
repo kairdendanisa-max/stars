@@ -31,12 +31,6 @@ input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var
 .cta-btn:active:not(:disabled){transform:scale(.98)}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{text-align:left;display:flex;flex-direction:column}.cta-text strong{font-size:16px;font-weight:700}.cta-text span{font-size:12px;color:#0f0f11a6;margin-top:2px}
 .cta-arrow{width:44px;height:44px;border-radius:50%;background:var(--accent-ink);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
 #err{color:var(--danger);font-size:13px;font-weight:600;text-align:center;min-height:18px;margin:10px 0 4px}
-.pay-card{background:var(--surface);border-radius:var(--xl);padding:20px;margin:12px 0 14px;border:1.5px solid var(--ink);box-shadow:0 14px 30px #0007;animation:fadeIn .25s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.pay-sum{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px}.pay-detail{background:var(--muted);border-radius:var(--md);padding:14px;margin-bottom:12px}
-#card{font-size:19px;font-weight:700;letter-spacing:.04em;margin:0 0 4px}#holder{font-size:13px;color:var(--secondary);margin:0}
-.btn-outline{width:100%;background:var(--muted);color:var(--ink);border:1.5px solid var(--border);border-radius:999px;padding:13px 16px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:10px}
-.btn-outline:active{background:#323236}.pay-hint{font-size:13px;color:var(--secondary);text-align:center;margin:6px 0 12px;line-height:1.4}
 .note-card{display:flex;align-items:center;gap:12px;background:#1b1b1dec;border:1px solid var(--border);border-radius:var(--md);padding:14px 16px;font-size:13px;color:var(--secondary);line-height:1.4}.note-card b{color:var(--ink)}
 [hidden]{display:none!important}
 </style>
@@ -75,22 +69,13 @@ input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var
   <div class="adjust-grid" id="adjust-grid"></div>
 </div>
 <button class="cta-btn" id="buy">
-  <div class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти в чат продавца</span></div>
+  <div class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти к оплате</span></div>
   <div class="cta-arrow">→</div>
 </button>
 <p id="err" role="status" aria-live="polite"></p>
-<div class="pay-card" id="pay">
-  <div class="card-title">Реквизиты для оплаты</div>
-  <div class="pay-sum" id="paysum">К оплате: 120 ₸</div>
-  <div class="pay-detail"><p id="card"></p><p id="holder"></p></div>
-  <button class="btn-outline" id="copy">Скопировать номер карты</button>
-  <p class="pay-hint">Переведите сумму, затем нажмите «Оформить заявку» и отправьте чек в чате продавца.</p>
-</div>
 <div class="note-card"><div>ⓘ</div><div><b>ВАЖНО:</b> звёзды отправляю подарком и комиссию не покрываю.</div></div>
 <script>
-let SELLER = "";
 const PRICE = 8;
-let CARD = "";
 let stock = null;
 const STEPS = [15, 25, 50, 100, 200];
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -101,7 +86,10 @@ if (tg) {
   if (tg.setBackgroundColor) tg.setBackgroundColor("#111111");
 }
 const $ = id => document.getElementById(id);
-let qty = 0;
+const searchParams = new URLSearchParams(location.search);
+const initialQty = Number(searchParams.get("qty"));
+let qty = Number.isSafeInteger(initialQty) && initialQty > 0 ? initialQty : 0;
+$("user").value = searchParams.get("user") || "";
 
 STEPS.forEach(step => {
   const row = document.createElement("div");
@@ -141,7 +129,6 @@ function update() {
   $("total").textContent = total + " ₸";
   $("picked").textContent = qty + " ★";
   $("buy-sub").textContent = `${qty} звёзд • ${total} ₸`;
-  $("paysum").textContent = "К оплате: " + total + " ₸";
 }
 
 $("rate").textContent = "Курс: 1 звезда — " + PRICE + " тенге";
@@ -159,6 +146,7 @@ function updateUsernameCheck() {
     link.hidden = true;
   }
 }
+updateUsernameCheck();
 $("user").oninput = () => { $("err").textContent = ""; updateUsernameCheck(); };
 $("user-check").onclick = event => {
   if (tg && tg.initData) {
@@ -178,18 +166,10 @@ $("buy").onclick = () => {
     return;
   }
   $("err").textContent = "";
-  const text = `Здравствуйте! Хочу купить ${qty} звёзд подарком для @${user}. К оплате: ${qty * PRICE} ₸. Сейчас переведу оплату и отправлю чек.`;
-  const url = `https://t.me/${SELLER}?text=${encodeURIComponent(text)}`;
-  if (tg && tg.initData) tg.openTelegramLink(url); else location.href = url;
-};
-$("copy").onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(CARD.replace(/ /g, ""));
-    $("copy").textContent = "Номер скопирован ✓";
-    setTimeout(() => { $("copy").textContent = "Скопировать номер карты"; }, 2000);
-  } catch {
-    $("err").textContent = "Не удалось скопировать номер карты";
-  }
+  const paymentPage = new URL("payment.html", location.href);
+  paymentPage.searchParams.set("user", user);
+  paymentPage.searchParams.set("qty", String(qty));
+  location.href = paymentPage.toString();
 };
 $("help").onclick = () => {
   const url = "https://t.me/nimfa_cute";
@@ -202,11 +182,6 @@ fetch("stock.json?t=" + Date.now(), { cache: "no-store" })
   })
   .then(d => {
     stock = Number(d.stars) || 0;
-    SELLER = String(d.seller || "").replace(/^@/, "");
-    CARD = String(d.card || "");
-    $("card").textContent = CARD || "Реквизиты уточните у продавца";
-    $("copy").hidden = !CARD;
-    $("holder").textContent = d.holder || "";
     $("stock").textContent = stock + " ★";
     $("stock-badge").textContent = stock > 0 ? "Актуально" : "Нет в наличии";
     if (qty > stock) $("err").textContent = "Сейчас звёзд не хватает";
