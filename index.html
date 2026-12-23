@@ -25,7 +25,7 @@ body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-
 input{width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--muted);border:1.5px solid transparent;border-radius:999px;padding:14px 16px 14px 40px;outline:none}
 input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var(--ink)}
 .quantity-value{text-align:center;margin:4px 0 16px}.quantity-value strong{display:block;font-size:28px}.quantity-value span{font-size:12px;color:var(--secondary)}
-.adjust-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.adjust-btn{min-height:46px;background:var(--muted);color:var(--ink);border:1.5px solid var(--border);border-radius:14px;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.adjust-btn[data-direction="add"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}.adjust-btn:not(:disabled):active{transform:scale(.96)}
+.adjust-hint{text-align:center;font-size:12px;color:var(--secondary);margin:-6px 0 14px}.adjust-grid{display:flex;flex-direction:column;gap:8px}.adjust-row{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;padding:8px 10px;background:var(--muted);border:1px solid var(--border);border-radius:16px}.adjust-step{text-align:center;font-size:14px;font-weight:600}.adjust-btn{width:44px;height:40px;border:0;border-radius:12px;background:#3a3a3e;color:var(--ink);font:inherit;font-size:22px;font-weight:600;cursor:pointer}.adjust-btn[data-direction="add"]{background:var(--accent);color:var(--accent-ink)}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}.adjust-btn:not(:disabled):active{transform:scale(.94)}
 .cta-btn{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 10px 10px 22px;font:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 12px 28px #0007}
 .cta-btn:active:not(:disabled){transform:scale(.98)}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{text-align:left;display:flex;flex-direction:column}.cta-text strong{font-size:16px;font-weight:700}.cta-text span{font-size:12px;color:#0f0f11a6;margin-top:2px}
 .cta-arrow{width:44px;height:44px;border-radius:50%;background:var(--accent-ink);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
@@ -69,6 +69,7 @@ input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var
 <div class="card">
   <div class="card-header"><span class="card-title">Количество звёзд</span><span class="pill">Настройте сами</span></div>
   <div class="quantity-value"><strong id="qty-value">0</strong><span>звёзд выбрано</span></div>
+  <p class="adjust-hint">Нажимайте − или + у нужного шага</p>
   <div class="adjust-grid" id="adjust-grid"></div>
 </div>
 <button class="cta-btn" id="buy">
@@ -104,11 +105,13 @@ const $ = id => document.getElementById(id);
 let qty = 0;
 
 STEPS.forEach(step => {
+  const row = document.createElement("div");
+  row.className = "adjust-row";
   [-step, step].forEach(delta => {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "adjust-btn";
-    b.textContent = `${delta > 0 ? "+" : "−"}${step}`;
+    b.textContent = delta > 0 ? "+" : "−";
     b.dataset.delta = delta;
     b.dataset.direction = delta > 0 ? "add" : "remove";
     b.setAttribute("aria-label", `${delta > 0 ? "Добавить" : "Убрать"} ${step} звёзд`);
@@ -117,16 +120,24 @@ STEPS.forEach(step => {
       $("pay").hidden = true;
       update();
     };
-    $("adjust-grid").appendChild(b);
+    if (delta < 0) row.appendChild(b);
+    else {
+      const label = document.createElement("span");
+      label.className = "adjust-step";
+      label.textContent = `${step} звёзд`;
+      row.appendChild(label);
+      row.appendChild(b);
+    }
   });
+  $("adjust-grid").appendChild(row);
 });
 
 function update() {
   const total = qty * PRICE;
   $("qty-value").textContent = qty;
-  [...$("adjust-grid").children].forEach(b => {
-    const delta = Number(b.dataset.delta);
-    b.disabled = delta > 0 ? stock === null || qty >= stock : qty === 0;
+  [...$("adjust-grid").children].forEach(row => {
+    row.children[0].disabled = qty === 0;
+    row.children[2].disabled = stock === null || qty >= stock;
   });
   $("buy").disabled = stock === null || qty === 0 || qty > stock;
   $("total").textContent = total + " ₸";
