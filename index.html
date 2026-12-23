@@ -24,6 +24,7 @@ body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-
 .input-wrap{position:relative;display:flex;align-items:center}.input-icon{position:absolute;left:14px;font-size:16px;color:var(--secondary);pointer-events:none}
 input{width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--muted);border:1.5px solid transparent;border-radius:999px;padding:14px 16px 14px 40px;outline:none}
 input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var(--ink)}
+.username-check{display:block;margin:10px 4px 0;color:var(--secondary);font-size:12px;line-height:1.4}.username-check a{color:var(--ink);font-weight:600}
 .quantity-value{text-align:center;margin:4px 0 16px}.quantity-value strong{display:block;font-size:28px}.quantity-value span{font-size:12px;color:var(--secondary)}
 .adjust-hint{text-align:center;font-size:12px;color:var(--secondary);margin:-6px 0 14px}.adjust-grid{display:flex;flex-direction:column;gap:8px}.adjust-row{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;padding:8px 10px;background:var(--muted);border:1px solid var(--border);border-radius:16px}.adjust-step{text-align:center;font-size:14px;font-weight:600}.adjust-btn{width:44px;height:40px;border:0;border-radius:12px;background:#3a3a3e;color:var(--ink);font:inherit;font-size:22px;font-weight:600;cursor:pointer}.adjust-btn[data-direction="add"]{background:var(--accent);color:var(--accent-ink)}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}.adjust-btn:not(:disabled):active{transform:scale(.94)}
 .cta-btn{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 10px 10px 22px;font:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 12px 28px #0007}
@@ -65,6 +66,7 @@ input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var
 <div class="card">
   <div class="card-header"><span class="card-title">Получатель</span><span class="pill">Подарком</span></div>
   <div class="input-wrap"><span class="input-icon">@</span><input id="user" placeholder="username получателя" autocapitalize="off" autocomplete="off"></div>
+  <p class="username-check">После ввода откройте профиль и сверьте, что это нужный человек.<br><a id="user-check" hidden target="_blank" rel="noopener noreferrer"></a></p>
 </div>
 <div class="card">
   <div class="card-header"><span class="card-title">Количество звёзд</span><span class="pill">Настройте сами</span></div>
@@ -73,19 +75,16 @@ input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var
   <div class="adjust-grid" id="adjust-grid"></div>
 </div>
 <button class="cta-btn" id="buy">
-  <div class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти к реквизитам</span></div>
+  <div class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти в чат продавца</span></div>
   <div class="cta-arrow">→</div>
 </button>
 <p id="err" role="status" aria-live="polite"></p>
-<div class="pay-card" id="pay" hidden>
+<div class="pay-card" id="pay">
+  <div class="card-title">Реквизиты для оплаты</div>
   <div class="pay-sum" id="paysum">К оплате: 120 ₸</div>
   <div class="pay-detail"><p id="card"></p><p id="holder"></p></div>
   <button class="btn-outline" id="copy">Скопировать номер карты</button>
-  <p class="pay-hint">После перевода нажмите кнопку ниже и отправьте чек в чат</p>
-  <button class="cta-btn" id="paid">
-    <div class="cta-text"><strong>Я оплатил(а)</strong><span>Отправить чек продавцу</span></div>
-    <div class="cta-arrow">✓</div>
-  </button>
+  <p class="pay-hint">Переведите сумму, затем нажмите «Оформить заявку» и отправьте чек в чате продавца.</p>
 </div>
 <div class="note-card"><div>ⓘ</div><div><b>ВАЖНО:</b> звёзды отправляю подарком и комиссию не покрываю.</div></div>
 <script>
@@ -117,7 +116,6 @@ STEPS.forEach(step => {
     b.setAttribute("aria-label", `${delta > 0 ? "Добавить" : "Убрать"} ${step} звёзд`);
     b.onclick = () => {
       qty = delta > 0 ? Math.min(stock, qty + delta) : Math.max(0, qty + delta);
-      $("pay").hidden = true;
       update();
     };
     if (delta < 0) row.appendChild(b);
@@ -143,25 +141,47 @@ function update() {
   $("total").textContent = total + " ₸";
   $("picked").textContent = qty + " ★";
   $("buy-sub").textContent = `${qty} звёзд • ${total} ₸`;
+  $("paysum").textContent = "К оплате: " + total + " ₸";
 }
 
 $("rate").textContent = "Курс: 1 звезда — " + PRICE + " тенге";
 $("unit-price").textContent = PRICE + " ₸";
+function updateUsernameCheck() {
+  const user = $("user").value.trim().replace(/^@/, "");
+  const link = $("user-check");
+  if (/^[A-Za-z0-9_]{4,32}$/.test(user)) {
+    link.href = "https://t.me/" + encodeURIComponent(user);
+    link.textContent = "Открыть профиль @" + user;
+    link.hidden = false;
+  } else {
+    link.removeAttribute("href");
+    link.textContent = "";
+    link.hidden = true;
+  }
+}
+$("user").oninput = () => { $("err").textContent = ""; updateUsernameCheck(); };
+$("user-check").onclick = event => {
+  if (tg && tg.initData) {
+    event.preventDefault();
+    tg.openTelegramLink(event.currentTarget.href);
+  }
+};
 $("buy").onclick = () => {
   const user = $("user").value.trim().replace(/^@/, "");
   if (!/^[A-Za-z0-9_]{4,32}$/.test(user)) {
-    $("err").textContent = "Проверьте username получателя";
+    $("err").textContent = "Введите username и откройте ссылку ниже, чтобы сверить профиль";
     $("user").focus();
     return;
   }
+  if (!qty || qty > stock) {
+    $("err").textContent = "Выберите количество звёзд в пределах наличия";
+    return;
+  }
   $("err").textContent = "";
-  $("paysum").textContent = "К оплате: " + qty * PRICE + " ₸";
-  $("card").textContent = CARD || "Реквизиты уточните у продавца";
-  $("copy").hidden = !CARD;
-  $("pay").hidden = false;
-  $("pay").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  const text = `Здравствуйте! Хочу купить ${qty} звёзд подарком для @${user}. К оплате: ${qty * PRICE} ₸. Сейчас переведу оплату и отправлю чек.`;
+  const url = `https://t.me/${SELLER}?text=${encodeURIComponent(text)}`;
+  if (tg && tg.initData) tg.openTelegramLink(url); else location.href = url;
 };
-$("user").oninput = () => { $("pay").hidden = true; $("err").textContent = ""; };
 $("copy").onclick = async () => {
   try {
     await navigator.clipboard.writeText(CARD.replace(/ /g, ""));
@@ -170,12 +190,6 @@ $("copy").onclick = async () => {
   } catch {
     $("err").textContent = "Не удалось скопировать номер карты";
   }
-};
-$("paid").onclick = () => {
-  const user = $("user").value.trim().replace(/^@/, "");
-  const text = `Оплатил(а): ${qty} звёзд подарком для @${user}. Сумма: ${qty * PRICE} ₸. Чек отправляю`;
-  const url = `https://t.me/${SELLER}?text=${encodeURIComponent(text)}`;
-  if (tg && tg.initData) tg.openTelegramLink(url); else location.href = url;
 };
 $("help").onclick = () => {
   const url = "https://t.me/nimfa_cute";
@@ -190,6 +204,8 @@ fetch("stock.json?t=" + Date.now(), { cache: "no-store" })
     stock = Number(d.stars) || 0;
     SELLER = String(d.seller || "").replace(/^@/, "");
     CARD = String(d.card || "");
+    $("card").textContent = CARD || "Реквизиты уточните у продавца";
+    $("copy").hidden = !CARD;
     $("holder").textContent = d.holder || "";
     $("stock").textContent = stock + " ★";
     $("stock-badge").textContent = stock > 0 ? "Актуально" : "Нет в наличии";
