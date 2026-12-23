@@ -24,8 +24,8 @@ body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-
 .input-wrap{position:relative;display:flex;align-items:center}.input-icon{position:absolute;left:14px;font-size:16px;color:var(--secondary);pointer-events:none}
 input{width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--muted);border:1.5px solid transparent;border-radius:999px;padding:14px 16px 14px 40px;outline:none}
 input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.grid button{background:var(--muted);color:var(--ink);border:1.5px solid transparent;border-radius:18px;padding:16px 8px;font:inherit;font-size:20px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.grid button span{font-size:11px;font-weight:500;color:var(--secondary)}.grid button.on{background:var(--accent);color:var(--accent-ink);box-shadow:0 8px 20px #0006}.grid button.on span{color:#0f0f11a6}.grid button:disabled{opacity:.35;cursor:not-allowed}.grid button:not(:disabled):active{transform:scale(.96)}
+.quantity-picker{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px;align-items:center}.step-btn{min-height:64px;background:var(--muted);color:var(--ink);border:1.5px solid var(--border);border-radius:18px;font:inherit;font-size:18px;font-weight:700;cursor:pointer}.step-btn:disabled{opacity:.35;cursor:not-allowed}.step-btn:not(:disabled):active{transform:scale(.96)}
+.quantity-value{text-align:center}.quantity-value strong{display:block;font-size:24px}.quantity-value span{font-size:12px;color:var(--secondary)}
 .cta-btn{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 10px 10px 22px;font:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 12px 28px #0007}
 .cta-btn:active:not(:disabled){transform:scale(.98)}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{text-align:left;display:flex;flex-direction:column}.cta-text strong{font-size:16px;font-weight:700}.cta-text span{font-size:12px;color:#0f0f11a6;margin-top:2px}
 .cta-arrow{width:44px;height:44px;border-radius:50%;background:var(--accent-ink);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
@@ -67,8 +67,12 @@ input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var
   <div class="input-wrap"><span class="input-icon">@</span><input id="user" placeholder="username получателя" autocapitalize="off" autocomplete="off"></div>
 </div>
 <div class="card">
-  <div class="card-header"><span class="card-title">Количество звёзд</span><span class="pill">Выберите пакет</span></div>
-  <div class="grid" id="grid"></div>
+  <div class="card-header"><span class="card-title">Количество звёзд</span><span class="pill">Шаг 50 звёзд</span></div>
+  <div class="quantity-picker">
+    <button class="step-btn" id="qty-minus" type="button" aria-label="Уменьшить на 50">−50</button>
+    <div class="quantity-value"><strong id="qty-value">0</strong><span>звёзд</span></div>
+    <button class="step-btn" id="qty-plus" type="button" aria-label="Увеличить на 50">+50</button>
+  </div>
 </div>
 <button class="cta-btn" id="buy">
   <div class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти к реквизитам</span></div>
@@ -99,29 +103,21 @@ if (tg) {
   if (tg.setBackgroundColor) tg.setBackgroundColor("#111111");
 }
 const $ = id => document.getElementById(id);
-let qty = 15;
-
-[15, 25, 50, 100, 150, 200].forEach(n => {
-  const b = document.createElement("button");
-  b.innerHTML = `${n}<span>${n * PRICE} ₸</span>`;
-  b.dataset.qty = n;
-  b.onclick = () => { qty = n; $("pay").hidden = true; update(); };
-  $("grid").appendChild(b);
-});
+let qty = 0;
 
 function update() {
-  [...$("grid").children].forEach(b => {
-    const val = Number(b.dataset.qty);
-    b.classList.toggle("on", val === qty);
-    b.disabled = stock !== null && val > stock;
-  });
   const total = qty * PRICE;
-  $("buy").disabled = stock === null || qty > stock;
+  $("qty-value").textContent = qty;
+  $("qty-minus").disabled = qty === 0;
+  $("qty-plus").disabled = stock === null || qty >= stock;
+  $("buy").disabled = stock === null || qty === 0 || qty > stock;
   $("total").textContent = total + " ₸";
   $("picked").textContent = qty + " ★";
   $("buy-sub").textContent = `${qty} звёзд • ${total} ₸`;
 }
 
+$("qty-minus").onclick = () => { qty = Math.max(0, qty - 50); $("pay").hidden = true; update(); };
+$("qty-plus").onclick = () => { if (stock !== null) qty = Math.min(stock, qty + 50); $("pay").hidden = true; update(); };
 $("rate").textContent = "Курс: 1 звезда — " + PRICE + " тенге";
 $("unit-price").textContent = PRICE + " ₸";
 $("buy").onclick = () => {
