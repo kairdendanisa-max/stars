@@ -41,7 +41,7 @@ body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-
   <button class="icon-btn" id="help" type="button" title="Поддержка" aria-label="Поддержка">?</button>
 </div>
 <div class="hero-card">
-  <div><div class="hero-label">К оплате</div><div class="hero-value" id="total">— ₸</div><div class="hero-sub">Комиссия перевода оплачивается отдельно</div></div>
+  <div><div class="hero-label">К оплате</div><div class="hero-value" id="total">— ₸</div><div class="hero-sub">Комиссия за звёзды не покрывается</div></div>
   <div class="hero-star">★</div>
 </div>
 <div id="payment-content" hidden>
@@ -57,7 +57,7 @@ body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-
     <div class="pay-detail"><p id="card-number"></p><p id="holder"></p></div>
     <button class="btn-outline" id="copy" type="button">Скопировать номер карты</button>
   </div>
-  <div class="fee-note"><strong>Важно:</strong> комиссия перевода не покрывается продавцом. Если банк удерживает комиссию, оплатите её дополнительно.</div>
+  <div class="fee-note"><strong>Важно:</strong> звёзды отправляются подарком. Telegram удерживает комиссию при получении, поэтому получатель может конвертировать не всю сумму и получить меньше звёзд.</div>
   <button class="cta-btn" id="paid" type="button">
     <span class="cta-text"><strong>Я оплатил(а), отправить чек</strong><span>Откроется чат с продавцом</span></span>
     <span class="cta-arrow">→</span>
@@ -100,7 +100,7 @@ $("copy").onclick = async () => {
   }
 };
 $("paid").onclick = () => {
-  const text = `Здравствуйте! Оплатил(а) заказ: ${quantity} звёзд подарком для @${username}. Сумма: ${total} ₸. Комиссию перевода оплачиваю отдельно. Отправляю чек.`;
+  const text = `Здравствуйте! Оплатил(а) заказ: ${quantity} звёзд подарком для @${username}. Сумма: ${total} ₸. Комиссию Telegram за полученные звёзды не покрываю, получатель может конвертировать не всю сумму. Отправляю чек.`;
   const url = `https://t.me/${seller}?text=${encodeURIComponent(text)}`;
   if (tg && tg.initData) tg.openTelegramLink(url); else location.href = url;
 };
