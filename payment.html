@@ -100,7 +100,7 @@ $("copy").onclick = async () => {
   }
 };
 $("paid").onclick = () => {
-  const text = `Здравствуйте! Оплатил(а) заказ: ${quantity} звёзд подарком для @${username}. Сумма: ${total} ₸. Комиссию Telegram за полученные звёзды не покрываю, получатель может конвертировать не всю сумму. Отправляю чек.`;
+  const text = `Здравствуйте! Оплатил(а) заказ: ${quantity} звёзд подарком для @${username}. Сумма: ${total} ₸. Отправляю чек.`;
   const url = `https://t.me/${seller}?text=${encodeURIComponent(text)}`;
   if (tg && tg.initData) tg.openTelegramLink(url); else location.href = url;
 };
