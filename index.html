@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#291638">
+<meta name="theme-color" content="#090909">
 <title>Nimfa Shop — Telegram Stars</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#291638;--surface:#432651dd;--surface-strong:#382047f2;--muted:#51335f;--ink:#fff8ff;--secondary:#d2bddb;--border:#b991ca66;--pink:#ef83c0;--pink-light:#ffb6df;--blue:#8dcfff;--warning:#ffe2a6;--xl:28px;--lg:22px;--md:16px}
+:root{color-scheme:dark;--bg:#090909;--surface:#202022e8;--surface-strong:#19191bf2;--muted:#2a2a2d;--ink:#f7f7f8;--secondary:#b5b5ba;--border:#85858d55;--pink:#c9c9ce;--pink-light:#f0f0f2;--blue:#d0d0d5;--warning:#e1e1e4;--xl:28px;--lg:22px;--md:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:480px;min-height:100vh;padding:18px 16px calc(112px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 12%,#735391 0,transparent 34%),radial-gradient(ellipse at 95% 58%,#536b9a99 0,transparent 36%),linear-gradient(155deg,#39204b 0%,#25142f 55%,#191426 100%);background-attachment:fixed}
+body{margin:0 auto;max-width:480px;min-height:100vh;padding:18px 16px calc(112px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background-color:#090909;background-image:radial-gradient(#666 2.5px,transparent 3px),radial-gradient(#666 2.5px,transparent 3px);background-size:50px 50px;background-position:0 0,25px 25px;background-attachment:fixed}
 button{font:inherit;color:inherit}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#9c75d9 65%,var(--blue));border:2px solid #ffffff99;box-shadow:0 0 22px #ef83c077;font-size:21px;font-weight:800}
@@ -29,18 +29,30 @@ button{font:inherit;color:inherit}
 .stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat-item{min-width:0;padding:11px 9px;border-radius:14px;background:#ffffff0c}.stat-label{font-size:10px;color:var(--secondary);margin-bottom:6px}.stat-val{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .input-wrap{position:relative;display:flex;align-items:center}.input-icon{position:absolute;left:15px;color:var(--secondary);pointer-events:none;font-size:16px}
 input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#ffffff0d;border:1px solid var(--border);border-radius:999px;padding:14px 16px 14px 40px;outline:none}
-input::placeholder{color:#c3a9cc}input:focus{border-color:var(--pink-light);background:#ffffff12}
+input::placeholder{color:#b5b5ba}input:focus{border-color:var(--pink-light);background:#ffffff12}
 .username-check{display:block;margin:10px 4px 0;color:var(--secondary);font-size:12px;line-height:1.4}.username-check a{color:var(--pink-light);font-weight:700}
 .quantity-value{text-align:center;margin:5px 0 14px}.quantity-value strong{display:block;font-size:29px}.quantity-value span{font-size:12px;color:var(--secondary)}
 .adjust-hint{text-align:center;font-size:12px;color:var(--secondary);margin:0 0 12px}.adjust-grid{display:flex;flex-direction:column;gap:8px}.adjust-row{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:10px;padding:7px 10px;background:#ffffff0c;border:1px solid #ffffff18;border-radius:15px}.adjust-step{text-align:center;font-size:14px;font-weight:700}.adjust-btn{width:42px;height:40px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff12;color:var(--ink);font-size:22px;font-weight:600;cursor:pointer}.adjust-btn[data-direction="add"]{background:linear-gradient(135deg,#f59bcf,#d77ce0);color:#3a1c3e;border:0}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}
 .cta-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:999px;padding:10px 10px 10px 20px;background:linear-gradient(100deg,#f7a4d5,#e77ac1);color:#361a3a;box-shadow:0 10px 24px #e77ac144;cursor:pointer}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{display:flex;flex-direction:column;text-align:left}.cta-text strong{font-size:15px}.cta-text span{font-size:12px;opacity:.78;margin-top:3px}.cta-arrow{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#54285d;color:white;font-size:19px}
-#err{color:#ffc2cb;font-size:13px;text-align:center;min-height:18px;margin:10px 0 4px}
+#err{color:#dedee2;font-size:13px;text-align:center;min-height:18px;margin:10px 0 4px}
 .note-card{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:14px;font-size:12px;color:var(--secondary);line-height:1.45}.note-card b{color:var(--ink)}
 .profile-card{text-align:center;padding:24px 18px;margin-bottom:14px}.profile-avatar{width:82px;height:82px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f7a4d5,#9f7fe0,#80c8ed);border:3px solid #ffffff66;font-size:34px;font-weight:800;box-shadow:0 0 25px #e68bc855}.profile-name{font-size:21px;font-weight:800}.profile-handle{font-size:14px;color:var(--blue);margin-top:5px}.profile-caption{font-size:13px;color:var(--secondary);margin-top:12px;line-height:1.5}
 .info-row{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px}.info-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f6a0d4,#cb7bdd);font-size:22px}.info-copy{flex:1}.info-copy strong{font-size:15px}.info-copy p{font-size:12px;color:var(--secondary);line-height:1.45;margin:4px 0 0}
 .bottom-nav{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(448px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border-radius:27px;background:#321a43ed;border:1px solid #d5a5e755;box-shadow:0 12px 35px #0e0716aa;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .nav-btn{min-width:0;border:0;border-radius:21px;background:transparent;color:#c8b1d5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;font-size:10px;cursor:pointer}.nav-btn svg{width:22px;height:22px}.nav-btn.active{background:linear-gradient(145deg,#e77dc055,#b577d344);color:var(--pink-light);box-shadow:inset 0 0 0 1px #f4a2d655,0 0 15px #e681c333}
 [hidden]{display:none!important}
+.brand-avatar,.hero-art,.category-icon,.profile-avatar,.info-icon{background:linear-gradient(145deg,#d8d8dc,#77777e 58%,#303034);box-shadow:0 7px 22px #0009}
+.online i{background:#aaa;box-shadow:0 0 7px #aaa}
+.glass{background:linear-gradient(135deg,#ffffff12,#ffffff06),var(--surface);border-color:#85858d55;box-shadow:0 14px 34px #0009,inset 0 1px #ffffff18}
+.hero:after{background:radial-gradient(circle,#ffffff20,transparent 70%)}
+.hero-brand{background:linear-gradient(90deg,#fff,#bdbdc2,#77777e);color:transparent;background-clip:text;-webkit-background-clip:text}
+.label-pill,.category-arrow{background:#ffffff16;color:#e4e4e7}
+.primary-btn,.cta-btn{background:linear-gradient(100deg,#eee,#bdbdc2);color:#171719;box-shadow:0 8px 22px #0009}
+.cta-arrow{background:#38383c;color:#fff}
+.adjust-btn[data-direction="add"]{background:linear-gradient(135deg,#eee,#aaa);color:#171719}
+.adjust-btn{background:#ffffff12;border-color:#ffffff2b}
+.bottom-nav{background:#171719ed;border-color:#77777e77;box-shadow:0 12px 35px #000c}
+.nav-btn{color:#b6b6bb}.nav-btn.active{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #ffffff35,0 0 15px #ffffff14}
 </style>
 </head>
 <body>
@@ -157,8 +169,8 @@ const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
   tg.ready();
   tg.expand();
-  if (tg.setHeaderColor) tg.setHeaderColor("#291638");
-  if (tg.setBackgroundColor) tg.setBackgroundColor("#291638");
+  if (tg.setHeaderColor) tg.setHeaderColor("#090909");
+  if (tg.setBackgroundColor) tg.setBackgroundColor("#090909");
   const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
   if (user) {
     const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
