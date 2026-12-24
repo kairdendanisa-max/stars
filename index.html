@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090909">
-<title>Nimfa Shop — Telegram Stars</title>
+<title>Nimfa Shop — Telegram Stars & Аккаунты</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090909;--surface:#202022e8;--surface-strong:#19191bf2;--muted:#2a2a2d;--ink:#f7f7f8;--secondary:#b5b5ba;--border:#85858d55;--pink:#c9c9ce;--pink-light:#f0f0f2;--blue:#d0d0d5;--warning:#e1e1e4;--xl:28px;--lg:22px;--md:16px}
@@ -34,7 +34,7 @@ input::placeholder{color:#b5b5ba}input:focus{border-color:var(--pink-light);back
 .quantity-value{text-align:center;margin:5px 0 14px}.quantity-value strong{display:block;font-size:29px}.quantity-value span{font-size:12px;color:var(--secondary)}
 .adjust-hint{text-align:center;font-size:12px;color:var(--secondary);margin:0 0 12px}.adjust-grid{display:flex;flex-direction:column;gap:8px}.adjust-row{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:10px;padding:7px 10px;background:#ffffff0c;border:1px solid #ffffff18;border-radius:15px}.adjust-step{text-align:center;font-size:14px;font-weight:700}.adjust-btn{width:42px;height:40px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff12;color:var(--ink);font-size:22px;font-weight:600;cursor:pointer}.adjust-btn[data-direction="add"]{background:linear-gradient(135deg,#f59bcf,#d77ce0);color:#3a1c3e;border:0}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}
 .cta-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:999px;padding:10px 10px 10px 20px;background:linear-gradient(100deg,#f7a4d5,#e77ac1);color:#361a3a;box-shadow:0 10px 24px #e77ac144;cursor:pointer}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{display:flex;flex-direction:column;text-align:left}.cta-text strong{font-size:15px}.cta-text span{font-size:12px;opacity:.78;margin-top:3px}.cta-arrow{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#54285d;color:white;font-size:19px}
-#err{color:#dedee2;font-size:13px;text-align:center;min-height:18px;margin:10px 0 4px}
+#err,#acc-err{color:#dedee2;font-size:13px;text-align:center;min-height:18px;margin:10px 0 4px}
 .note-card{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:14px;font-size:12px;color:var(--secondary);line-height:1.45}.note-card b{color:var(--ink)}
 .profile-card{text-align:center;padding:24px 18px;margin-bottom:14px}.profile-avatar{width:82px;height:82px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f7a4d5,#9f7fe0,#80c8ed);border:3px solid #ffffff66;font-size:34px;font-weight:800;box-shadow:0 0 25px #e68bc855}.profile-name{font-size:21px;font-weight:800}.profile-handle{font-size:14px;color:var(--blue);margin-top:5px}.profile-caption{font-size:13px;color:var(--secondary);margin-top:12px;line-height:1.5}
 .info-row{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px}.info-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f6a0d4,#cb7bdd);font-size:22px}.info-copy{flex:1}.info-copy strong{font-size:15px}.info-copy p{font-size:12px;color:var(--secondary);line-height:1.45;margin:4px 0 0}
@@ -53,6 +53,32 @@ input::placeholder{color:#b5b5ba}input:focus{border-color:var(--pink-light);back
 .adjust-btn{background:#ffffff12;border-color:#ffffff2b}
 .bottom-nav{background:#171719ed;border-color:#77777e77;box-shadow:0 12px 35px #000c}
 .nav-btn{color:#b6b6bb}.nav-btn.active{background:#ffffff1a;color:#fff;box-shadow:inset 0 0 0 1px #ffffff35,0 0 15px #ffffff14}
+
+/* Accounts section styles matching monochrome glassmorphism */
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-top:12px;scrollbar-width:none}.filter-row::-webkit-scrollbar{display:none}
+.filter-pill{border:1px solid var(--border);background:#ffffff10;color:var(--secondary);padding:7px 13px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:.15s ease}
+.filter-pill.active{background:#ffffff2e;color:#fff;border-color:#ffffff55}
+.account-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.account-card{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:14px;cursor:pointer;border:1px solid var(--border);border-radius:20px;background:#ffffff0a;color:var(--ink);transition:.15s ease}
+.account-card:active{transform:scale(.98)}
+.account-card.selected{background:#ffffff1c;border-color:#f0f0f2;box-shadow:inset 0 0 0 1px #ffffff33,0 8px 20px #0008}
+.acc-flag{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff1e,#ffffff08);border:1px solid #ffffff20;font-size:22px}
+.acc-copy{flex:1;min-width:0}
+.acc-copy strong{display:block;font-size:15px}
+.acc-copy small{display:block;color:var(--secondary);font-size:12px;margin-top:2px;line-height:1.3}
+.acc-price{text-align:right;flex:0 0 auto}
+.acc-price strong{display:block;font-size:15px;font-weight:800}
+.acc-price small{display:block;color:var(--secondary);font-size:11px;margin-top:2px}
+.orders-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.order-item{padding:12px;border-radius:14px;background:#ffffff0c;border:1px solid #ffffff16;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.order-item small{display:block;color:var(--secondary);font-size:11px;margin-top:3px}
+.order-badge{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:#ffffff1a;color:#fff;white-space:nowrap}
+.modal-backdrop{position:fixed;inset:0;z-index:20;background:#000000aa;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-card{width:100%;max-width:420px;padding:22px;text-align:center}
+.modal-icon{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8d8dc,#77777e 58%,#303034);font-size:26px;font-weight:800;box-shadow:0 7px 22px #0009}
+.modal-id{display:inline-block;margin:8px 0 12px;padding:6px 12px;border-radius:999px;background:#ffffff14;border:1px solid var(--border);font-size:13px;font-weight:700;letter-spacing:.04em}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:#ffffff10;color:var(--ink);font-size:13px;font-weight:600;margin-bottom:12px;cursor:pointer}
+.back-btn:active{transform:scale(.97)}
 </style>
 </head>
 <body>
@@ -86,12 +112,25 @@ input::placeholder{color:#b5b5ba}input:focus{border-color:var(--pink-light);back
       </div>
       <button class="primary-btn" id="home-market" type="button" style="margin-top:16px">Перейти в маркет <span aria-hidden="true">→</span></button>
     </div>
+
+    <div class="glass section-card">
+      <div class="hero-row">
+        <div><h2 class="section-title">Аккаунты Telegram</h2><p class="section-description">США, Индия, Казахстан и др. Форматы TData и Session.</p></div>
+        <div class="hero-art" aria-hidden="true" style="width:54px;height:54px;flex-basis:54px;font-size:24px">👤</div>
+      </div>
+      <div class="stock-row">
+        <div class="stock-tile"><small>Доступно стран</small><strong>6 стран</strong></div>
+        <div class="stock-tile"><small>Цена от</small><strong>80 ★</strong></div>
+      </div>
+      <button class="primary-btn" id="home-accounts" type="button" style="margin-top:16px">Перейти к аккаунтам <span aria-hidden="true">→</span></button>
+    </div>
+
     <div class="note-card glass"><span>ⓘ</span><span><b>Обрати внимание:</b> звёзды отправляются подарком. Telegram удерживает комиссию при получении, поэтому получатель может конвертировать не всю сумму и получить меньше звёзд.</span></div>
   </section>
 
   <section class="page" id="page-market" data-page="market">
     <h1 class="page-heading">Маркет</h1>
-    <p class="page-subtitle">Выбери товар из доступных. Сейчас в магазине есть Telegram Stars.</p>
+    <p class="page-subtitle">Выбери товар из доступных: Telegram Stars или готовые аккаунты.</p>
     <button class="glass category-card" id="stars-category" type="button">
       <span class="category-icon" aria-hidden="true">★</span>
       <span class="category-copy"><strong>Звёзды Telegram</strong><small>Подарком · 8 ₸ за звезду</small></span>
@@ -121,6 +160,63 @@ input::placeholder{color:#b5b5ba}input:focus{border-color:var(--pink-light);back
       </button>
       <p id="err" role="status" aria-live="polite"></p>
     </div>
+
+    <button class="glass category-card" id="accounts-category" type="button">
+      <span class="category-icon" aria-hidden="true">👤</span>
+      <span class="category-copy"><strong>Аккаунты Telegram</strong><small>США, Индия, Казахстан и др. · от 80 ★</small></span>
+      <span class="category-arrow" aria-hidden="true">›</span>
+    </button>
+  </section>
+
+  <section class="page" id="page-accounts" data-page="accounts">
+    <button class="back-btn" id="accounts-back" type="button">← Назад в маркет</button>
+    <h1 class="page-heading">Аккаунты Telegram</h1>
+    <p class="page-subtitle">Выбери страну и количество. Оплата в Telegram Stars (★), после оплаты бот автоматически выдаст номер и код входа.</p>
+    <div class="glass section-card">
+      <div class="section-title" style="margin-bottom:12px">Каталог аккаунтов</div>
+      <div class="input-wrap">
+        <span class="input-icon">⌕</span>
+        <input id="acc-search" placeholder="Поиск по стране или типу…" autocapitalize="off" autocomplete="off">
+      </div>
+      <div class="filter-row" id="acc-filters">
+        <button type="button" class="filter-pill active" data-filter="all">Все</button>
+        <button type="button" class="filter-pill" data-filter="us">США</button>
+        <button type="button" class="filter-pill" data-filter="in">Индия</button>
+        <button type="button" class="filter-pill" data-filter="kz">Казахстан</button>
+        <button type="button" class="filter-pill" data-filter="other">Другие</button>
+      </div>
+      <div class="account-list" id="acc-list"></div>
+    </div>
+
+    <div id="acc-order-panel" hidden>
+      <div class="glass section-card">
+        <div class="section-title" id="acc-sel-title">Выбранный аккаунт</div>
+        <p class="section-description" id="acc-sel-desc"></p>
+        <div class="stock-row">
+          <div class="stock-tile"><small>В наличии</small><strong id="acc-sel-stock">0 шт.</strong></div>
+          <div class="stock-tile"><small>К оплате</small><strong id="acc-sel-total">0 ★</strong></div>
+        </div>
+        <div class="adjust-row" style="margin-top:14px">
+          <button type="button" class="adjust-btn" id="acc-qty-minus" data-direction="remove" aria-label="Уменьшить количество">−</button>
+          <span class="adjust-step" id="acc-qty-label">1 шт.</span>
+          <button type="button" class="adjust-btn" id="acc-qty-plus" data-direction="add" aria-label="Увеличить количество">+</button>
+        </div>
+      </div>
+
+      <div class="glass section-card">
+        <div class="section-title" style="margin-bottom:12px">Куда отправить данные</div>
+        <div class="input-wrap">
+          <span class="input-icon">✉</span>
+          <input id="acc-contact" placeholder="Email или @username в Telegram" autocapitalize="off" autocomplete="off">
+        </div>
+        <p class="username-check">После оплаты звёздами бот автоматически выдаст номер и код подтверждения в чате (и продублирует на контакт).</p>
+      </div>
+
+      <button class="cta-btn" id="acc-buy" type="button">
+        <span class="cta-text"><strong>Оплатить звёздами</strong><span id="acc-buy-sub">1 шт. · 0 ★</span></span><span class="cta-arrow">→</span>
+      </button>
+      <p id="acc-err" role="status" aria-live="polite"></p>
+    </div>
   </section>
 
   <section class="page" id="page-profile" data-page="profile">
@@ -130,21 +226,37 @@ input::placeholder{color:#b5b5ba}input:focus{border-color:var(--pink-light);back
       <div class="profile-avatar" id="profile-avatar">Н</div>
       <div class="profile-name" id="profile-name">Покупатель</div>
       <div class="profile-handle" id="profile-handle">Открой магазин в Telegram</div>
-      <div class="profile-caption">Здесь показывается профиль Telegram. История заказов и баланс в этом магазине пока не подключены.</div>
+      <div class="profile-caption">Здесь показывается профиль Telegram. Заказы на аккаунты, оформленные в этой сессии, отображаются ниже.</div>
     </div>
-    <div class="glass info-row"><span class="info-icon">🛍</span><span class="info-copy"><strong>Заказы</strong><p>После оформления заявки детали и оплата откроются на отдельной странице.</p></span></div>
+    <div class="glass info-row"><span class="info-icon">🛍</span><span class="info-copy"><strong>Заказы Stars</strong><p>После оформления заявки детали и оплата откроются на отдельной странице.</p></span></div>
+    <div class="glass section-card" id="profile-orders-card" hidden>
+      <div class="section-title">Заказы аккаунтов (демо)</div>
+      <div class="orders-list" id="profile-orders-list"></div>
+    </div>
   </section>
 
   <section class="page" id="page-info" data-page="info">
     <h1 class="page-heading">Информация</h1>
     <p class="page-subtitle">Как работает магазин и куда обратиться за помощью.</p>
     <div class="glass info-row"><span class="info-icon">★</span><span class="info-copy"><strong>Покупка звёзд</strong><p>Выбери количество и укажи username получателя. Проверь профиль по ссылке перед заказом.</p></span></div>
+    <div class="glass info-row"><span class="info-icon">👤</span><span class="info-copy"><strong>Выдача аккаунтов</strong><p>Аккаунты выдаются в формате TData или Session + JSON с моментальной проверкой на валидность перед передачей.</p></span></div>
     <div class="glass info-row"><span class="info-icon">ⓘ</span><span class="info-copy"><strong>Комиссия Telegram</strong><p>Звёзды отправляются подарком. Telegram удерживает комиссию при получении, поэтому получатель может конвертировать не всю сумму.</p></span></div>
     <button class="glass category-card" id="info-support" type="button">
       <span class="category-icon" aria-hidden="true">✉</span><span class="category-copy"><strong>Поддержка</strong><small>Написать продавцу в Telegram</small></span><span class="category-arrow" aria-hidden="true">›</span>
     </button>
   </section>
 </main>
+
+<!-- Confirmation Modal for Account Orders -->
+<div class="modal-backdrop" id="acc-modal" hidden>
+  <div class="glass modal-card">
+    <div class="modal-icon">✓</div>
+    <h3 class="section-title" style="font-size:20px">Заявка создана</h3>
+    <div class="modal-id" id="modal-order-id">#ACC-0000</div>
+    <p class="section-description" id="modal-order-text" style="margin-bottom:18px"></p>
+    <button class="primary-btn" id="modal-close" type="button">Отлично</button>
+  </div>
+</div>
 
 <nav class="bottom-nav" aria-label="Основная навигация">
   <button class="nav-btn active" type="button" data-tab="home" aria-current="page">
@@ -189,7 +301,7 @@ $("user").value = params.get("user") || "";
 function showTab(tab) {
   document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.dataset.page === tab));
   document.querySelectorAll(".nav-btn").forEach(button => {
-    const active = button.dataset.tab === tab;
+    const active = button.dataset.tab === tab || (tab === "accounts" && button.dataset.tab === "market");
     button.classList.toggle("active", active);
     if (active) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
@@ -198,7 +310,10 @@ function showTab(tab) {
 }
 document.querySelectorAll(".nav-btn").forEach(button => button.addEventListener("click", () => showTab(button.dataset.tab)));
 $("home-market").onclick = () => { showTab("market"); $("stars-form").hidden = false; };
+$("home-accounts").onclick = () => showTab("accounts");
 $("stars-category").onclick = () => { $("stars-form").hidden = !$("stars-form").hidden; };
+$("accounts-category").onclick = () => showTab("accounts");
+$("accounts-back").onclick = () => showTab("market");
 
 function update() {
   const total = qty * PRICE;
@@ -305,6 +420,186 @@ if (params.has("user") || params.has("qty")) {
   showTab("market");
   $("stars-form").hidden = false;
 }
+
+// --- TELEGRAM ACCOUNTS CATALOG & ORDER LOGIC ---
+const ACCOUNTS = [
+  { id: "us", cat: "us", flag: "🇺🇸", name: "США (+1)", desc: "Свежий / TData + Session", price: 250, stock: 24 },
+  { id: "in", cat: "in", flag: "🇮🇳", name: "Индия (+91)", desc: "Отлёжка 7+ дней / SMS+2FA", price: 80, stock: 42 },
+  { id: "kz", cat: "kz", flag: "🇰🇿", name: "Казахстан (+7)", desc: "Чистый / TData + Session", price: 150, stock: 18 },
+  { id: "gb", cat: "other", flag: "🇬🇧", name: "Великобритания (+44)", desc: "Отлёжка 14+ дней", price: 220, stock: 11 },
+  { id: "id", cat: "other", flag: "🇮🇩", name: "Индонезия (+62)", desc: "Свежий / Авторег", price: 90, stock: 55 },
+  { id: "tr", cat: "other", flag: "🇹🇷", name: "Турция (+90)", desc: "Отлёжка 3+ дня", price: 110, stock: 15 }
+];
+
+let accFilter = "all";
+let accSearch = "";
+let selectedAcc = null;
+let accQty = 1;
+const accOrders = [];
+
+function renderAccounts() {
+  const list = $("acc-list");
+  const filtered = ACCOUNTS.filter(a => {
+    const matchCat = accFilter === "all" || a.cat === accFilter;
+    const q = accSearch.toLowerCase();
+    const matchQuery = !q || a.name.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q);
+    return matchCat && matchQuery;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = `<p class="section-description" style="text-align:center;padding:12px 0">Ничего не найдено</p>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map(a => `
+    <button type="button" class="account-card ${selectedAcc && selectedAcc.id === a.id ? "selected" : ""}" data-id="${a.id}">
+      <span class="acc-flag" aria-hidden="true">${a.flag}</span>
+      <span class="acc-copy">
+        <strong>${a.name}</strong>
+        <small>${a.desc}</small>
+      </span>
+      <span class="acc-price">
+        <strong>${a.price} ★</strong>
+        <small>${a.stock} шт.</small>
+      </span>
+    </button>
+  `).join("");
+
+  list.querySelectorAll(".account-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const acc = ACCOUNTS.find(x => x.id === btn.dataset.id);
+      if (!acc) return;
+      selectedAcc = acc;
+      accQty = 1;
+      $("acc-err").textContent = "";
+      renderAccounts();
+      updateAccountOrderPanel();
+    });
+  });
+}
+
+function updateAccountOrderPanel() {
+  if (!selectedAcc) {
+    $("acc-order-panel").hidden = true;
+    return;
+  }
+  $("acc-order-panel").hidden = false;
+  const total = selectedAcc.price * accQty;
+  $("acc-sel-title").textContent = `${selectedAcc.flag} ${selectedAcc.name}`;
+  $("acc-sel-desc").textContent = selectedAcc.desc;
+  $("acc-sel-stock").textContent = `${selectedAcc.stock} шт.`;
+  $("acc-sel-total").textContent = `${total} ★`;
+  $("acc-qty-label").textContent = `${accQty} шт.`;
+  $("acc-qty-minus").disabled = accQty <= 1;
+  $("acc-qty-plus").disabled = accQty >= selectedAcc.stock;
+  $("acc-buy-sub").textContent = `${accQty} шт. · ${total} ★`;
+}
+
+function renderProfileOrders() {
+  const card = $("profile-orders-card");
+  const list = $("profile-orders-list");
+  if (!accOrders.length) {
+    card.hidden = true;
+    return;
+  }
+  card.hidden = false;
+  list.innerHTML = accOrders.map(o => `
+    <div class="order-item">
+      <div>
+        <strong>${o.flag} ${o.name} × ${o.qty}</strong>
+        <small>${o.id} · ${o.contact}</small>
+      </div>
+      <span class="order-badge">${o.total} ★</span>
+    </div>
+  `).join("");
+}
+
+$("acc-filters").querySelectorAll(".filter-pill").forEach(pill => {
+  pill.addEventListener("click", () => {
+    accFilter = pill.dataset.filter;
+    $("acc-filters").querySelectorAll(".filter-pill").forEach(p => p.classList.toggle("active", p === pill));
+    renderAccounts();
+  });
+});
+
+$("acc-search").addEventListener("input", e => {
+  accSearch = e.target.value.trim();
+  renderAccounts();
+});
+
+$("acc-qty-minus").addEventListener("click", () => {
+  if (accQty > 1) {
+    accQty--;
+    updateAccountOrderPanel();
+  }
+});
+
+$("acc-qty-plus").addEventListener("click", () => {
+  if (selectedAcc && accQty < selectedAcc.stock) {
+    accQty++;
+    updateAccountOrderPanel();
+  }
+});
+
+$("acc-contact").addEventListener("input", () => {
+  $("acc-err").textContent = "";
+});
+
+$("acc-buy").addEventListener("click", () => {
+  if (!selectedAcc) return;
+  const contact = $("acc-contact").value.trim();
+  if (contact.length < 3) {
+    $("acc-err").textContent = "Укажите email или @username для получения данных";
+    $("acc-contact").focus();
+    return;
+  }
+  const total = selectedAcc.price * accQty;
+  const orderId = "#ACC-" + Math.floor(1000 + Math.random() * 9000);
+  const payload = {
+    type: "account_order",
+    order_id: orderId,
+    country: selectedAcc.id,
+    title: selectedAcc.name,
+    qty: accQty,
+    total_stars: total,
+    contact
+  };
+
+  accOrders.unshift({
+    id: orderId,
+    flag: selectedAcc.flag,
+    name: selectedAcc.name,
+    qty: accQty,
+    total,
+    contact
+  });
+  selectedAcc.stock = Math.max(0, selectedAcc.stock - accQty);
+  renderProfileOrders();
+  renderAccounts();
+  updateAccountOrderPanel();
+
+  if (tg && typeof tg.sendData === "function" && tg.initData) {
+    try {
+      tg.sendData(JSON.stringify(payload));
+    } catch (e) {
+      // Fallback to modal below if sendData is unavailable in current launch mode
+    }
+  }
+
+  $("modal-order-id").textContent = orderId;
+  $("modal-order-text").textContent = `Заказ на ${selectedAcc.flag} ${selectedAcc.name} (${accQty} шт.) на сумму ${total} ★ передан боту. После оплаты звёздами бот автоматически выдаст номер и код входа.`;
+  $("acc-modal").hidden = false;
+  $("acc-contact").value = "";
+});
+
+$("modal-close").addEventListener("click", () => {
+  $("acc-modal").hidden = true;
+});
+$("acc-modal").addEventListener("click", e => {
+  if (e.target === $("acc-modal")) $("acc-modal").hidden = true;
+});
+
+renderAccounts();
 </script>
 </body>
 </html>
