@@ -3,142 +3,237 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Покупка звёзд у Нимфы</title>
+<meta name="theme-color" content="#291638">
+<title>Nimfa Shop — Telegram Stars</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#111;--surface:#1b1b1d;--muted:#262629;--ink:#fff;--secondary:#a1a1aa;--border:#2e2e32;--accent:#fff;--accent-ink:#0f0f11;--danger:#ff6b6b;--xl:28px;--lg:22px;--md:16px}
+:root{color-scheme:dark;--bg:#291638;--surface:#432651dd;--surface-strong:#382047f2;--muted:#51335f;--ink:#fff8ff;--secondary:#d2bddb;--border:#b991ca66;--pink:#ef83c0;--pink-light:#ffb6df;--blue:#8dcfff;--warning:#ffe2a6;--xl:28px;--lg:22px;--md:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(#666 3px,transparent 3.5px),radial-gradient(#666 3px,transparent 3.5px);background-size:56px 56px;background-position:0 0,28px 28px;background-attachment:fixed}
-.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.profile{display:flex;align-items:center;gap:12px}
-.avatar{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;box-shadow:0 6px 18px #0007}
-.greeting{display:flex;flex-direction:column}.greeting span{font-size:12px;color:var(--secondary)}.greeting strong{font-size:18px;letter-spacing:-.02em}
-.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 12px #0006}
-.icon-btn:active{transform:scale(.94);background:var(--muted)}
-.hero-card{background:var(--accent);color:var(--accent-ink);border-radius:var(--xl);padding:22px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;position:relative;overflow:hidden;box-shadow:0 14px 34px #0007}
-.hero-label{font-size:13px;color:#0f0f11a6;margin-bottom:6px}.hero-value{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.05}.hero-sub{font-size:13px;color:#0f0f11b8;margin-top:8px}
-.hero-star{width:68px;height:68px;border-radius:22px;background:#0f0f110f;border:1px solid #0f0f111a;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0}
-.card{background:#1b1b1df5;border-radius:var(--lg);padding:18px;margin-bottom:14px;border:1px solid var(--border);box-shadow:0 8px 24px #0006}
-.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.card-title{font-size:15px;font-weight:700;letter-spacing:-.01em}.pill{font-size:12px;font-weight:600;color:var(--secondary);background:var(--muted);padding:5px 10px;border-radius:999px}
-.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat-item{min-width:0;background:var(--muted);border-radius:var(--md);padding:12px 10px}.stat-label{font-size:11px;color:var(--secondary);margin-bottom:6px}.stat-val{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.input-wrap{position:relative;display:flex;align-items:center}.input-icon{position:absolute;left:14px;font-size:16px;color:var(--secondary);pointer-events:none}
-input{width:100%;font:inherit;font-size:16px;font-weight:500;color:var(--ink);background:var(--muted);border:1.5px solid transparent;border-radius:999px;padding:14px 16px 14px 40px;outline:none}
-input::placeholder{color:#71717a}input:focus{background:#141416;border-color:var(--ink)}
-.username-check{display:block;margin:10px 4px 0;color:var(--secondary);font-size:12px;line-height:1.4}.username-check a{color:var(--ink);font-weight:600}
-.quantity-value{text-align:center;margin:4px 0 16px}.quantity-value strong{display:block;font-size:28px}.quantity-value span{font-size:12px;color:var(--secondary)}
-.adjust-hint{text-align:center;font-size:12px;color:var(--secondary);margin:-6px 0 14px}.adjust-grid{display:flex;flex-direction:column;gap:8px}.adjust-row{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;align-items:center;gap:12px;padding:8px 10px;background:var(--muted);border:1px solid var(--border);border-radius:16px}.adjust-step{text-align:center;font-size:14px;font-weight:600}.adjust-btn{width:44px;height:40px;border:0;border-radius:12px;background:#3a3a3e;color:var(--ink);font:inherit;font-size:22px;font-weight:600;cursor:pointer}.adjust-btn[data-direction="add"]{background:var(--accent);color:var(--accent-ink)}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}.adjust-btn:not(:disabled):active{transform:scale(.94)}
-.cta-btn{width:100%;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:10px 10px 10px 22px;font:inherit;display:flex;align-items:center;justify-content:space-between;cursor:pointer;box-shadow:0 12px 28px #0007}
-.cta-btn:active:not(:disabled){transform:scale(.98)}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{text-align:left;display:flex;flex-direction:column}.cta-text strong{font-size:16px;font-weight:700}.cta-text span{font-size:12px;color:#0f0f11a6;margin-top:2px}
-.cta-arrow{width:44px;height:44px;border-radius:50%;background:var(--accent-ink);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;flex-shrink:0}
-#err{color:var(--danger);font-size:13px;font-weight:600;text-align:center;min-height:18px;margin:10px 0 4px}
-.note-card{display:flex;align-items:center;gap:12px;background:#1b1b1dec;border:1px solid var(--border);border-radius:var(--md);padding:14px 16px;font-size:13px;color:var(--secondary);line-height:1.4}.note-card b{color:var(--ink)}
+body{margin:0 auto;max-width:480px;min-height:100vh;padding:18px 16px calc(112px + env(safe-area-inset-bottom));font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 12%,#735391 0,transparent 34%),radial-gradient(ellipse at 95% 58%,#536b9a99 0,transparent 36%),linear-gradient(155deg,#39204b 0%,#25142f 55%,#191426 100%);background-attachment:fixed}
+button{font:inherit;color:inherit}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}.brand-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),#9c75d9 65%,var(--blue));border:2px solid #ffffff99;box-shadow:0 0 22px #ef83c077;font-size:21px;font-weight:800}
+.brand-copy{display:flex;flex-direction:column;min-width:0}.brand-copy small{color:var(--secondary);font-size:12px}.brand-copy strong{font-size:17px;white-space:nowrap}.online{display:inline-flex;align-items:center;gap:6px;color:var(--secondary);font-size:13px;margin-top:3px}.online i{width:8px;height:8px;border-radius:50%;background:#79edbd;box-shadow:0 0 8px #79edbd}
+.icon-btn{width:46px;height:46px;flex:0 0 46px;border-radius:50%;border:1px solid var(--border);background:#ffffff0b;display:grid;place-items:center;cursor:pointer}.icon-btn:active,.nav-btn:active,.category-card:active{transform:scale(.97)}
+.page{display:none;animation:appear .18s ease-out}.page.active{display:block}@keyframes appear{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.page-heading{font-size:30px;letter-spacing:-.03em;margin:8px 0 4px}.page-subtitle{color:var(--secondary);font-size:14px;line-height:1.45;margin:0 0 18px}
+.glass{background:linear-gradient(135deg,#ffffff12,#ffffff06),var(--surface);border:1px solid var(--border);border-radius:var(--xl);box-shadow:0 14px 34px #12091f66,inset 0 1px #ffffff18;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero{padding:22px;margin-bottom:14px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:190px;height:190px;right:-60px;top:-75px;border-radius:50%;background:radial-gradient(circle,#ef83c055,transparent 70%);pointer-events:none}
+.hero-brand{font-size:34px;font-weight:900;letter-spacing:.08em;background:linear-gradient(90deg,#ff9cd2,#dc8cff,#8dcfff);color:transparent;background-clip:text;-webkit-background-clip:text}
+.hero-row{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}.hero-copy{min-width:0}.hero-copy p{color:var(--secondary);margin:7px 0 0;line-height:1.4}.hero-art{width:74px;height:74px;border-radius:24px;flex:0 0 74px;display:grid;place-items:center;background:linear-gradient(145deg,#fba7d477,#8dcfff55);border:1px solid #ffffff40;font-size:38px;box-shadow:0 0 24px #d98ce955}
+.section-card{padding:18px;margin-bottom:14px}.section-title{font-size:17px;font-weight:750;margin:0}.section-description{font-size:13px;color:var(--secondary);line-height:1.45;margin:7px 0 0}
+.label-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;background:#ef83c02c;color:var(--pink-light);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.stock-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.stock-tile{padding:13px;border-radius:var(--md);background:#ffffff0d;border:1px solid #ffffff12}.stock-tile small{display:block;color:var(--secondary);font-size:11px;margin-bottom:6px}.stock-tile strong{font-size:18px}
+.primary-btn{width:100%;border:0;border-radius:999px;padding:13px 17px;background:linear-gradient(100deg,#f39acb,#e56db6);color:#381935;font-size:15px;font-weight:800;box-shadow:0 8px 22px #e86db644;cursor:pointer}.primary-btn:active{transform:scale(.985)}
+.category-card{width:100%;display:flex;align-items:center;gap:16px;text-align:left;padding:17px;margin:12px 0 0;cursor:pointer;color:var(--ink)}.category-icon{width:65px;height:65px;flex:0 0 65px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(145deg,#ffaad5,#b979cf);font-size:32px;box-shadow:0 7px 20px #e77bb444}.category-copy{flex:1;min-width:0}.category-copy strong{display:block;font-size:18px}.category-copy small{display:block;color:var(--secondary);font-size:13px;line-height:1.4;margin-top:4px}.category-arrow{width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;border-radius:50%;background:#ffffff14;color:var(--pink-light);font-size:22px}
+.stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.stat-item{min-width:0;padding:11px 9px;border-radius:14px;background:#ffffff0c}.stat-label{font-size:10px;color:var(--secondary);margin-bottom:6px}.stat-val{font-size:14px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.input-wrap{position:relative;display:flex;align-items:center}.input-icon{position:absolute;left:15px;color:var(--secondary);pointer-events:none;font-size:16px}
+input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#ffffff0d;border:1px solid var(--border);border-radius:999px;padding:14px 16px 14px 40px;outline:none}
+input::placeholder{color:#c3a9cc}input:focus{border-color:var(--pink-light);background:#ffffff12}
+.username-check{display:block;margin:10px 4px 0;color:var(--secondary);font-size:12px;line-height:1.4}.username-check a{color:var(--pink-light);font-weight:700}
+.quantity-value{text-align:center;margin:5px 0 14px}.quantity-value strong{display:block;font-size:29px}.quantity-value span{font-size:12px;color:var(--secondary)}
+.adjust-hint{text-align:center;font-size:12px;color:var(--secondary);margin:0 0 12px}.adjust-grid{display:flex;flex-direction:column;gap:8px}.adjust-row{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;gap:10px;padding:7px 10px;background:#ffffff0c;border:1px solid #ffffff18;border-radius:15px}.adjust-step{text-align:center;font-size:14px;font-weight:700}.adjust-btn{width:42px;height:40px;border:1px solid #ffffff20;border-radius:12px;background:#ffffff12;color:var(--ink);font-size:22px;font-weight:600;cursor:pointer}.adjust-btn[data-direction="add"]{background:linear-gradient(135deg,#f59bcf,#d77ce0);color:#3a1c3e;border:0}.adjust-btn:disabled{opacity:.35;cursor:not-allowed}
+.cta-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;border:0;border-radius:999px;padding:10px 10px 10px 20px;background:linear-gradient(100deg,#f7a4d5,#e77ac1);color:#361a3a;box-shadow:0 10px 24px #e77ac144;cursor:pointer}.cta-btn:disabled{opacity:.4;cursor:not-allowed}.cta-text{display:flex;flex-direction:column;text-align:left}.cta-text strong{font-size:15px}.cta-text span{font-size:12px;opacity:.78;margin-top:3px}.cta-arrow{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#54285d;color:white;font-size:19px}
+#err{color:#ffc2cb;font-size:13px;text-align:center;min-height:18px;margin:10px 0 4px}
+.note-card{display:flex;align-items:flex-start;gap:10px;padding:14px;margin-top:14px;font-size:12px;color:var(--secondary);line-height:1.45}.note-card b{color:var(--ink)}
+.profile-card{text-align:center;padding:24px 18px;margin-bottom:14px}.profile-avatar{width:82px;height:82px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f7a4d5,#9f7fe0,#80c8ed);border:3px solid #ffffff66;font-size:34px;font-weight:800;box-shadow:0 0 25px #e68bc855}.profile-name{font-size:21px;font-weight:800}.profile-handle{font-size:14px;color:var(--blue);margin-top:5px}.profile-caption{font-size:13px;color:var(--secondary);margin-top:12px;line-height:1.5}
+.info-row{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:10px}.info-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#f6a0d4,#cb7bdd);font-size:22px}.info-copy{flex:1}.info-copy strong{font-size:15px}.info-copy p{font-size:12px;color:var(--secondary);line-height:1.45;margin:4px 0 0}
+.bottom-nav{position:fixed;z-index:5;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(448px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px;border-radius:27px;background:#321a43ed;border:1px solid #d5a5e755;box-shadow:0 12px 35px #0e0716aa;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.nav-btn{min-width:0;border:0;border-radius:21px;background:transparent;color:#c8b1d5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 2px;font-size:10px;cursor:pointer}.nav-btn svg{width:22px;height:22px}.nav-btn.active{background:linear-gradient(145deg,#e77dc055,#b577d344);color:var(--pink-light);box-shadow:inset 0 0 0 1px #f4a2d655,0 0 15px #e681c333}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="profile">
-    <div class="avatar">Н</div>
-    <div class="greeting"><span>Telegram Stars</span><strong>Звёзды у Нимфы</strong></div>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-avatar">Н</div>
+    <div class="brand-copy"><small>TELEGRAM STARS</small><strong>Звёзды у Нимфы</strong><span class="online"><i></i>Магазин открыт</span></div>
   </div>
-  <button class="icon-btn" id="help" title="Поддержка" aria-label="Поддержка">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  <button class="icon-btn" id="help" type="button" aria-label="Написать в поддержку" title="Поддержка">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8M8 14h5"/></svg>
   </button>
-</div>
-<div class="hero-card">
-  <div><div class="hero-label">Итого к оплате</div><div class="hero-value" id="total">120 ₸</div><div class="hero-sub" id="rate">Курс: 1 звезда — 8 ₸</div></div>
-  <div class="hero-star">★</div>
-</div>
-<div class="card">
-  <div class="card-header"><span class="card-title">Обзор наличия</span><span class="pill" id="stock-badge">Обновляется</span></div>
-  <div class="stats-row">
-    <div class="stat-item"><div class="stat-label">В наличии</div><div class="stat-val" id="stock">…</div></div>
-    <div class="stat-item"><div class="stat-label">За 1 шт.</div><div class="stat-val" id="unit-price">8 ₸</div></div>
-    <div class="stat-item"><div class="stat-label">Выбрано</div><div class="stat-val" id="picked">15 ★</div></div>
-  </div>
-</div>
-<div class="card">
-  <div class="card-header"><span class="card-title">Получатель</span><span class="pill">Подарком</span></div>
-  <div class="input-wrap"><span class="input-icon">@</span><input id="user" placeholder="username получателя" autocapitalize="off" autocomplete="off"></div>
-  <p class="username-check">После ввода откройте профиль и сверьте, что это нужный человек.<br><a id="user-check" hidden target="_blank" rel="noopener noreferrer"></a></p>
-</div>
-<div class="card">
-  <div class="card-header"><span class="card-title">Количество звёзд</span><span class="pill">Настройте сами</span></div>
-  <div class="quantity-value"><strong id="qty-value">0</strong><span>звёзд выбрано</span></div>
-  <p class="adjust-hint">Нажимайте − или + у нужного шага</p>
-  <div class="adjust-grid" id="adjust-grid"></div>
-</div>
-<button class="cta-btn" id="buy">
-  <div class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти к оплате</span></div>
-  <div class="cta-arrow">→</div>
-</button>
-<p id="err" role="status" aria-live="polite"></p>
-<div class="note-card"><div>ⓘ</div><div><b>ВАЖНО:</b> звёзды отправляю подарком. Telegram удерживает комиссию при получении, поэтому получатель может конвертировать не всю сумму и получить меньше звёзд.</div></div>
+</header>
+
+<main>
+  <section class="page active" id="page-home" data-page="home">
+    <div class="glass hero">
+      <span class="label-pill">Добро пожаловать</span>
+      <div class="hero-row" style="margin-top:14px">
+        <div class="hero-copy"><div class="hero-brand">NIMFA SHOP</div><p>Звёзды Telegram — просто и удобно</p></div>
+        <div class="hero-art" aria-hidden="true">★</div>
+      </div>
+    </div>
+    <div class="glass section-card">
+      <div class="hero-row">
+        <div><h2 class="section-title">Telegram Stars</h2><p class="section-description">Отправка звёзд подарком на выбранный аккаунт.</p></div>
+        <div class="hero-art" aria-hidden="true" style="width:54px;height:54px;flex-basis:54px;font-size:26px">★</div>
+      </div>
+      <div class="stock-row">
+        <div class="stock-tile"><small>Сейчас в наличии</small><strong id="home-stock">Загрузка…</strong></div>
+        <div class="stock-tile"><small>Цена за звезду</small><strong>8 ₸</strong></div>
+      </div>
+      <button class="primary-btn" id="home-market" type="button" style="margin-top:16px">Перейти в маркет <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="note-card glass"><span>ⓘ</span><span><b>Обрати внимание:</b> звёзды отправляются подарком. Telegram удерживает комиссию при получении, поэтому получатель может конвертировать не всю сумму и получить меньше звёзд.</span></div>
+  </section>
+
+  <section class="page" id="page-market" data-page="market">
+    <h1 class="page-heading">Маркет</h1>
+    <p class="page-subtitle">Выбери товар из доступных. Сейчас в магазине есть Telegram Stars.</p>
+    <button class="glass category-card" id="stars-category" type="button">
+      <span class="category-icon" aria-hidden="true">★</span>
+      <span class="category-copy"><strong>Звёзды Telegram</strong><small>Подарком · 8 ₸ за звезду</small></span>
+      <span class="category-arrow" aria-hidden="true">›</span>
+    </button>
+    <div id="stars-form" hidden>
+      <div class="glass section-card" style="margin-top:14px">
+        <div class="section-title">Оформить заказ</div>
+        <div class="stock-row">
+          <div class="stock-tile"><small>В наличии</small><strong id="stock">Загрузка…</strong></div>
+          <div class="stock-tile"><small>Выбрано · к оплате</small><strong><span id="picked">0</span> ★ · <span id="total">0</span> ₸</strong></div>
+        </div>
+      </div>
+      <div class="glass section-card">
+        <div class="section-title" style="margin-bottom:12px">Получатель</div>
+        <div class="input-wrap"><span class="input-icon">@</span><input id="user" placeholder="username получателя" autocapitalize="off" autocomplete="off"></div>
+        <p class="username-check">После ввода открой профиль и сверь, что это нужный человек.<br><a id="user-check" hidden target="_blank" rel="noopener noreferrer"></a></p>
+      </div>
+      <div class="glass section-card">
+        <div class="section-title" style="margin-bottom:14px">Количество звёзд</div>
+        <div class="quantity-value"><strong id="qty-value">0</strong><span>звёзд выбрано</span></div>
+        <p class="adjust-hint">Нажимай − или + у нужного шага</p>
+        <div class="adjust-grid" id="adjust-grid"></div>
+      </div>
+      <button class="cta-btn" id="buy" type="button">
+        <span class="cta-text"><strong>Оформить заявку</strong><span id="buy-sub">Перейти к оплате</span></span><span class="cta-arrow">→</span>
+      </button>
+      <p id="err" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="page" id="page-profile" data-page="profile">
+    <h1 class="page-heading">Профиль</h1>
+    <p class="page-subtitle">Информация о Telegram-профиле на этом устройстве.</p>
+    <div class="glass profile-card">
+      <div class="profile-avatar" id="profile-avatar">Н</div>
+      <div class="profile-name" id="profile-name">Покупатель</div>
+      <div class="profile-handle" id="profile-handle">Открой магазин в Telegram</div>
+      <div class="profile-caption">Здесь показывается профиль Telegram. История заказов и баланс в этом магазине пока не подключены.</div>
+    </div>
+    <div class="glass info-row"><span class="info-icon">🛍</span><span class="info-copy"><strong>Заказы</strong><p>После оформления заявки детали и оплата откроются на отдельной странице.</p></span></div>
+  </section>
+
+  <section class="page" id="page-info" data-page="info">
+    <h1 class="page-heading">Информация</h1>
+    <p class="page-subtitle">Как работает магазин и куда обратиться за помощью.</p>
+    <div class="glass info-row"><span class="info-icon">★</span><span class="info-copy"><strong>Покупка звёзд</strong><p>Выбери количество и укажи username получателя. Проверь профиль по ссылке перед заказом.</p></span></div>
+    <div class="glass info-row"><span class="info-icon">ⓘ</span><span class="info-copy"><strong>Комиссия Telegram</strong><p>Звёзды отправляются подарком. Telegram удерживает комиссию при получении, поэтому получатель может конвертировать не всю сумму.</p></span></div>
+    <button class="glass category-card" id="info-support" type="button">
+      <span class="category-icon" aria-hidden="true">✉</span><span class="category-copy"><strong>Поддержка</strong><small>Написать продавцу в Telegram</small></span><span class="category-arrow" aria-hidden="true">›</span>
+    </button>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Основная навигация">
+  <button class="nav-btn active" type="button" data-tab="home" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Главная</span>
+  </button>
+  <button class="nav-btn" type="button" data-tab="market">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4L5 8z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg><span>Маркет</span>
+  </button>
+  <button class="nav-btn" type="button" data-tab="profile">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Профиль</span>
+  </button>
+  <button class="nav-btn" type="button" data-tab="info">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Инфо</span>
+  </button>
+</nav>
+
 <script>
 const PRICE = 8;
-let stock = null;
 const STEPS = [15, 25, 50, 100, 200];
+const $ = id => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
 if (tg) {
   tg.ready();
   tg.expand();
-  if (tg.setHeaderColor) tg.setHeaderColor("#111111");
-  if (tg.setBackgroundColor) tg.setBackgroundColor("#111111");
+  if (tg.setHeaderColor) tg.setHeaderColor("#291638");
+  if (tg.setBackgroundColor) tg.setBackgroundColor("#291638");
+  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+  if (user) {
+    const name = [user.first_name, user.last_name].filter(Boolean).join(" ");
+    $("profile-name").textContent = name || "Покупатель";
+    $("profile-handle").textContent = user.username ? "@" + user.username : "Telegram-пользователь";
+    $("profile-avatar").textContent = (name || user.username || "Н").trim().charAt(0).toUpperCase();
+  }
 }
-const $ = id => document.getElementById(id);
-const searchParams = new URLSearchParams(location.search);
-const initialQty = Number(searchParams.get("qty"));
-let qty = Number.isSafeInteger(initialQty) && initialQty > 0 ? initialQty : 0;
-$("user").value = searchParams.get("user") || "";
+let stock = null;
+let qty = 0;
+const params = new URLSearchParams(location.search);
+const initialQty = Number(params.get("qty"));
+if (Number.isSafeInteger(initialQty) && initialQty > 0) qty = initialQty;
+$("user").value = params.get("user") || "";
 
-STEPS.forEach(step => {
-  const row = document.createElement("div");
-  row.className = "adjust-row";
-  [-step, step].forEach(delta => {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "adjust-btn";
-    b.textContent = delta > 0 ? "+" : "−";
-    b.dataset.delta = delta;
-    b.dataset.direction = delta > 0 ? "add" : "remove";
-    b.setAttribute("aria-label", `${delta > 0 ? "Добавить" : "Убрать"} ${step} звёзд`);
-    b.onclick = () => {
-      qty = delta > 0 ? Math.min(stock, qty + delta) : Math.max(0, qty + delta);
-      update();
-    };
-    if (delta < 0) row.appendChild(b);
-    else {
-      const label = document.createElement("span");
-      label.className = "adjust-step";
-      label.textContent = `${step} звёзд`;
-      row.appendChild(label);
-      row.appendChild(b);
-    }
+function showTab(tab) {
+  document.querySelectorAll(".page").forEach(page => page.classList.toggle("active", page.dataset.page === tab));
+  document.querySelectorAll(".nav-btn").forEach(button => {
+    const active = button.dataset.tab === tab;
+    button.classList.toggle("active", active);
+    if (active) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
   });
-  $("adjust-grid").appendChild(row);
-});
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(button => button.addEventListener("click", () => showTab(button.dataset.tab)));
+$("home-market").onclick = () => { showTab("market"); $("stars-form").hidden = false; };
+$("stars-category").onclick = () => { $("stars-form").hidden = !$("stars-form").hidden; };
 
 function update() {
   const total = qty * PRICE;
   $("qty-value").textContent = qty;
+  $("picked").textContent = qty;
+  $("total").textContent = total;
   [...$("adjust-grid").children].forEach(row => {
     row.children[0].disabled = qty === 0;
     row.children[2].disabled = stock === null || qty >= stock;
   });
   $("buy").disabled = stock === null || qty === 0 || qty > stock;
-  $("total").textContent = total + " ₸";
-  $("picked").textContent = qty + " ★";
-  $("buy-sub").textContent = `${qty} звёзд • ${total} ₸`;
+  $("buy-sub").textContent = `${qty} звёзд · ${total} ₸`;
 }
 
-$("rate").textContent = "Курс: 1 звезда — " + PRICE + " тенге";
-$("unit-price").textContent = PRICE + " ₸";
+STEPS.forEach(step => {
+  const row = document.createElement("div");
+  row.className = "adjust-row";
+  [-step, step].forEach(delta => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "adjust-btn";
+    button.textContent = delta > 0 ? "+" : "−";
+    button.dataset.delta = delta;
+    button.dataset.direction = delta > 0 ? "add" : "remove";
+    button.setAttribute("aria-label", `${delta > 0 ? "Добавить" : "Убрать"} ${step} звёзд`);
+    button.onclick = () => {
+      qty = delta > 0 ? Math.min(stock, qty + delta) : Math.max(0, qty + delta);
+      update();
+    };
+    if (delta < 0) row.appendChild(button);
+    else {
+      const label = document.createElement("span");
+      label.className = "adjust-step";
+      label.textContent = `${step} звёзд`;
+      row.appendChild(label);
+      row.appendChild(button);
+    }
+  });
+  $("adjust-grid").appendChild(row);
+});
+
 function updateUsernameCheck() {
-  const user = $("user").value.trim().replace(/^@/, "");
+  const username = $("user").value.trim().replace(/^@/, "");
   const link = $("user-check");
-  if (/^[A-Za-z0-9_]{4,32}$/.test(user)) {
-    link.href = "https://t.me/" + encodeURIComponent(user);
-    link.textContent = "Открыть профиль @" + user;
+  if (/^[A-Za-z0-9_]{4,32}$/.test(username)) {
+    link.href = "https://t.me/" + encodeURIComponent(username);
+    link.textContent = "Открыть профиль @" + username;
     link.hidden = false;
   } else {
     link.removeAttribute("href");
@@ -155,8 +250,8 @@ $("user-check").onclick = event => {
   }
 };
 $("buy").onclick = () => {
-  const user = $("user").value.trim().replace(/^@/, "");
-  if (!/^[A-Za-z0-9_]{4,32}$/.test(user)) {
+  const username = $("user").value.trim().replace(/^@/, "");
+  if (!/^[A-Za-z0-9_]{4,32}$/.test(username)) {
     $("err").textContent = "Введите username и откройте ссылку ниже, чтобы сверить профиль";
     $("user").focus();
     return;
@@ -165,34 +260,39 @@ $("buy").onclick = () => {
     $("err").textContent = "Выберите количество звёзд в пределах наличия";
     return;
   }
-  $("err").textContent = "";
   const paymentPage = new URL("payment.html", location.href);
-  paymentPage.searchParams.set("user", user);
+  paymentPage.searchParams.set("user", username);
   paymentPage.searchParams.set("qty", String(qty));
   location.href = paymentPage.toString();
 };
-$("help").onclick = () => {
+const support = () => {
   const url = "https://t.me/nimfa_cute";
   if (tg && tg.initData) tg.openTelegramLink(url); else location.href = url;
 };
-fetch("stock.json?t=" + Date.now(), { cache: "no-store" })
-  .then(r => {
-    if (!r.ok) throw new Error("Не удалось загрузить наличие");
-    return r.json();
+$("help").onclick = support;
+$("info-support").onclick = support;
+
+fetch("stock.json?t=" + Date.now(), {cache:"no-store"})
+  .then(response => {
+    if (!response.ok) throw new Error("Не удалось загрузить наличие");
+    return response.json();
   })
-  .then(d => {
-    stock = Number(d.stars) || 0;
+  .then(data => {
+    stock = Number(data.stars) || 0;
     $("stock").textContent = stock + " ★";
-    $("stock-badge").textContent = stock > 0 ? "Актуально" : "Нет в наличии";
-    if (qty > stock) $("err").textContent = "Сейчас звёзд не хватает";
+    $("home-stock").textContent = stock + " ★";
     update();
   })
   .catch(() => {
-    $("stock").textContent = "—";
-    $("stock-badge").textContent = "Ошибка сети";
+    $("stock").textContent = "Нет данных";
+    $("home-stock").textContent = "Нет данных";
     $("err").textContent = "Не удалось загрузить наличие";
   });
 update();
+if (params.has("user") || params.has("qty")) {
+  showTab("market");
+  $("stars-form").hidden = false;
+}
 </script>
 </body>
 </html>

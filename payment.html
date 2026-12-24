@@ -6,9 +6,9 @@
 <title>Оплата — Звёзды у Нимфы</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#111;--surface:#1b1b1d;--muted:#262629;--ink:#fff;--secondary:#a1a1aa;--border:#2e2e32;--accent:#fff;--accent-ink:#0f0f11;--danger:#ff6b6b;--warning:#f2d47c;--xl:28px;--lg:22px;--md:16px}
+:root{color-scheme:dark;--bg:#291638;--surface:#432651dd;--muted:#51335f;--ink:#fff8ff;--secondary:#d2bddb;--border:#b991ca66;--accent:#ef83c0;--accent-ink:#381935;--danger:#ffb6c1;--warning:#ffe2a6;--xl:28px;--lg:22px;--md:16px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background-color:var(--bg);background-image:radial-gradient(#666 3px,transparent 3.5px),radial-gradient(#666 3px,transparent 3.5px);background-size:56px 56px;background-position:0 0,28px 28px;background-attachment:fixed}
+body{margin:0 auto;max-width:480px;min-height:100vh;padding:18px 16px 32px;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 12% 12%,#735391 0,transparent 34%),radial-gradient(ellipse at 95% 58%,#536b9a99 0,transparent 36%),linear-gradient(155deg,#39204b 0%,#25142f 55%,#191426 100%);background-attachment:fixed}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.profile{display:flex;align-items:center;gap:12px}
 .avatar{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;box-shadow:0 6px 18px #0007}
 .greeting{display:flex;flex-direction:column}.greeting span{font-size:12px;color:var(--secondary)}.greeting strong{font-size:18px;letter-spacing:-.02em}
@@ -30,6 +30,11 @@ body{margin:0 auto;max-width:440px;min-height:100vh;padding:16px 16px 32px;font-
 .back-link{display:block;color:var(--secondary);text-align:center;text-decoration:none;font-size:14px;margin:16px 0 0}
 #err{color:var(--danger);font-size:13px;font-weight:600;text-align:center;line-height:1.4;margin:12px 0}
 [hidden]{display:none!important}
+.avatar{background:linear-gradient(135deg,#ef83c0,#9c75d9 65%,#8dcfff)}.icon-btn{background:#ffffff0b}
+.hero-card{background:linear-gradient(100deg,#f7a4d5,#e77ac1);color:#381935}.hero-star{background:#ffffff35;border-color:#ffffff55}
+.card,.pay-card{background:linear-gradient(135deg,#ffffff12,#ffffff06),var(--surface);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.stat-item{background:#ffffff0c}.pay-detail,.btn-outline{background:#ffffff0d}.fee-note{background:#5b3e40aa;border-color:#f0a8c555;color:#ffe2a6}.fee-note strong{color:#fff3ce}
+.cta-btn{background:linear-gradient(100deg,#f7a4d5,#e77ac1);color:#381935}.cta-arrow{background:#54285d;color:white}.back-link{color:#f5b0dc}
 </style>
 </head>
 <body>
